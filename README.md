@@ -5,10 +5,9 @@ UI mengikuti contoh: latar abu kebiruan, kartu putih, avatar biru, tombol +, dan
 
 ## File yang dipelajari
 
-- `lib/main.dart`: tema dan inisialisasi Firebase Android.
-- `lib/controllers/user_controller.dart`: class UserController, method `StreamUsers()` dan `createUsers()`.
-- `lib/pages/users_page.dart`: StreamBuilder, kondisi loading/error/kosong, kartu daftar user.
-- `lib/widgets/add_user_sheet.dart`: form nama/deskripsi, validasi, simpan, dan penanganan error.
+- `lib/main.dart`: inisialisasi Firebase, tema, HomePage, form tambah, dan StreamBuilder dalam satu file seperti pola modul.
+- `lib/user_controller.dart`: class UserController dengan method `StreamUsers()` dan `createUsers()`.
+- `lib/firebase_options.dart`: dibuat otomatis nanti saat kamu menjalankan FlutterFire configure.
 
 ## Referensi modul
 
@@ -152,7 +151,8 @@ flutter test
 flutter build apk --debug
 ```
 
-Test memakai Firestore tiruan untuk memeriksa create/read, validasi form, dan tampilan. Test bukan bukti koneksi ke project Firebase asli. PNG pada `test/previews` adalah render widget test dengan data dummy, bukan screenshot database asli.
+Test memakai Firestore tiruan untuk memeriksa create/read, validasi form, dan pembaruan daftar. Test bukan bukti koneksi ke project Firebase asli. PNG lama pada `test/previews` adalah referensi versi UI sebelumnya, bukan screenshot database asli.
 
 Dokumentasi resmi: https://firebase.google.com/docs/flutter/setup
+
 
