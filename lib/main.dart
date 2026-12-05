@@ -6,19 +6,12 @@ import 'user_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  bool ready = false;
-  try {
-    await Firebase.initializeApp();
-    ready = true;
-  } catch (error) {
-    debugPrint('Firebase belum siap: $error');
-  }
-  runApp(MainApp(firebaseReady: ready));
+  await Firebase.initializeApp();
+  runApp(const MainApp());
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key, this.firebaseReady = false});
-  final bool firebaseReady;
+  const MainApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -36,13 +29,7 @@ class MainApp extends StatelessWidget {
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         ),
       ),
-      home: firebaseReady
-          ? const HomePage()
-          : const Scaffold(
-              body: Center(
-                child: Text('Hubungkan Firebase dulu sesuai panduan README.'),
-              ),
-            ),
+      home: const HomePage(),
     );
   }
 }
