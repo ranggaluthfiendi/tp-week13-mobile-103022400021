@@ -7,8 +7,6 @@ class UserController {
   CollectionReference<Map<String, dynamic>> get users =>
       (firestore ?? FirebaseFirestore.instance).collection('users');
 
-  // Nama method mengikuti ketentuan tugas.
-  // ignore: non_constant_identifier_names
   Stream<QuerySnapshot<Map<String, dynamic>>> StreamUsers() {
     return users.orderBy('createdAt', descending: true).snapshots();
   }

@@ -8,7 +8,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   bool ready = false;
   try {
-    // Konfigurasi Android berasal dari google-services.json.
     await Firebase.initializeApp();
     ready = true;
   } catch (error) {
@@ -69,7 +68,6 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  // Form tetap di main.dart, seperti pola _showForm pada modul.
   void showForm() {
     nameController.clear();
     descriptionController.clear();
