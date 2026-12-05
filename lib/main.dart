@@ -60,8 +60,6 @@ class _HomePageState extends State<HomePage> {
     nameController.clear();
     descriptionController.clear();
     final formKey = GlobalKey<FormState>();
-    bool saving = false;
-    String? error;
 
     showModalBottomSheet<void>(
       context: context,
@@ -73,110 +71,83 @@ class _HomePageState extends State<HomePage> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (sheetContext) => StatefulBuilder(
-        builder: (context, setFormState) => PopScope(
-          canPop: !saving,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(
-              24,
-              16,
-              24,
-              MediaQuery.viewInsetsOf(context).bottom + 24,
-            ),
-            child: SingleChildScrollView(
-              child: Form(
-                key: formKey,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+      builder: (sheetContext) => Padding(
+        padding: EdgeInsets.fromLTRB(
+          24,
+          16,
+          24,
+          MediaQuery.viewInsetsOf(sheetContext).bottom + 24,
+        ),
+        child: SingleChildScrollView(
+          child: Form(
+            key: formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
                   children: [
-                    Row(
-                      children: [
-                        const Expanded(
-                          child: Text(
-                            'Tambah User Baru',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: 'Tutup',
-                          onPressed: saving
-                              ? null
-                              : () => Navigator.pop(sheetContext),
-                          icon: const Icon(Icons.close),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: nameController,
-                      enabled: !saving,
-                      textInputAction: TextInputAction.next,
-                      maxLength: 60,
-                      decoration: const InputDecoration(labelText: 'Nama'),
-                      validator: (value) =>
-                          value == null || value.trim().isEmpty
-                          ? 'Nama wajib diisi'
-                          : null,
-                    ),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: descriptionController,
-                      enabled: !saving,
-                      maxLines: 3,
-                      maxLength: 200,
-                      decoration: const InputDecoration(
-                        labelText: 'Deskripsi',
-                        alignLabelWithHint: true,
-                      ),
-                      validator: (value) =>
-                          value == null || value.trim().isEmpty
-                          ? 'Deskripsi wajib diisi'
-                          : null,
-                    ),
-                    if (error != null)
-                      Text(error!, style: const TextStyle(color: Colors.red)),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFF46629B),
-                        minimumSize: const Size(double.infinity, 48),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                    Expanded(
+                      child: Text(
+                        'Tambah User Baru',
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      onPressed: saving
-                          ? null
-                          : () async {
-                              if (!formKey.currentState!.validate()) return;
-                              FocusScope.of(context).unfocus();
-                              setFormState(() {
-                                saving = true;
-                                error = null;
-                              });
-                              try {
-                                await controller.createUsers(
-                                  nameController.text,
-                                  descriptionController.text,
-                                );
-                                if (!sheetContext.mounted) return;
-                                Navigator.pop(sheetContext);
-                              } catch (_) {
-                                if (!sheetContext.mounted) return;
-                                setFormState(() {
-                                  saving = false;
-                                  error = 'Gagal menyimpan. Periksa internet dan Rules Firestore.';
-                                });
-                              }
-                            },
-                      child: Text(saving ? 'Menyimpan...' : 'Simpan'),
+                    ),
+                    IconButton(
+                      tooltip: 'Tutup',
+                      onPressed: () => Navigator.pop(sheetContext),
+                      icon: const Icon(Icons.close),
                     ),
                   ],
                 ),
-              ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: nameController,
+                  textInputAction: TextInputAction.next,
+                  maxLength: 60,
+                  decoration: const InputDecoration(labelText: 'Nama'),
+                  validator: (value) => value == null || value.trim().isEmpty
+                      ? 'Nama wajib diisi'
+                      : null,
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: descriptionController,
+                  maxLines: 3,
+                  maxLength: 200,
+                  decoration: const InputDecoration(
+                    labelText: 'Deskripsi',
+                    alignLabelWithHint: true,
+                  ),
+                  validator: (value) => value == null || value.trim().isEmpty
+                      ? 'Deskripsi wajib diisi'
+                      : null,
+                ),
+                const SizedBox(height: 12),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF46629B),
+                    minimumSize: const Size(double.infinity, 48),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onPressed: () async {
+                    if (!formKey.currentState!.validate()) return;
+                    FocusScope.of(sheetContext).unfocus();
+                    await controller.createUsers(
+                      nameController.text,
+                      descriptionController.text,
+                    );
+                    if (!sheetContext.mounted) return;
+                    Navigator.pop(sheetContext);
+                  },
+                  child: const Text('Simpan'),
+                ),
+              ],
             ),
           ),
         ),
